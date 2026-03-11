@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>OJT Progress Dashboard</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f0f4f8;
+      margin: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e86de;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      background: #2e86de;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1b4f72;
+    }
+
+    .dashboard {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      gap: 20px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 15px;
+      width: 220px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .card.total { background: #2e86de; }
+    .card.remaining-hours { background: #e67e22; }
+    .card.remaining-days { background: #27ae60; }
+    .card.completion { background: #8e44ad; }
+
+    .card h3 { margin-bottom: 10px; }
+    .card p { font-size: 22px; font-weight: bold; }
+
+    #calendar {
+      margin-top: 40px;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #calendar h2 {
+      color: #2e86de;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    th {
+      background: #2e86de;
+      color: white;
+    }
+
+    td.present {
+      background: #27ae60;
+      color: white;
+      font-weight: bold;
+    }
+
+    td:hover:not(.present) {
+      background: #d1e7ff;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <button onclick="goBack()">⬅ Back to Logger</button>
+
+  <h1>OJT Progress Dashboard</h1>
+
+  <div class="dashboard">
+
+    <div class="card total">
+      <h3>Total Hours</h3>
+      <p id="totalHours">0</p>
+    </div>
+
+    <div class="card remaining-hours">
+      <h3>Remaining Hours</h3>
+      <p id="remainingHours">240</p>
+    </div>
+
+    <div class="card remaining-days">
+      <h3>Remaining Days</h3>
+      <p id="remainingDays">0</p>
+    </div>
+
+    <div class="card completion">
+      <h3>Estimated Completion</h3>
+      <p id="completionDate">--</p>
+    </div>
+
+  </div>
+
+  <div id="calendar">
+
+    <h2>Attendance Calendar</h2>
+
+    <table id="calendarTable">
+      <thead>
+        <tr>
+          <th>Sun</th>
+          <th>Mon</th>
+          <th>Tue</th>
+          <th>Wed</th>
+          <th>Thu</th>
+          <th>Fri</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+  </div>
+
+  <script src="dashboard.js"></script>
+
+</body>
+
+</html>

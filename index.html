@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OJT Auto Logger</title>
+  <style>
+    body { font-family: Arial; margin: 30px; background: #f4f4f4; }
+    h1,h2 { text-align:center; }
+    #clock { text-align:center; font-size:18px; margin-bottom:10px; }
+    #status { text-align:center; font-size:20px; font-weight:bold; margin:10px; color:#27ae60; }
+    #countdown { font-size:24px; text-align:center; margin:20px 0; color:#2e86de; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; background:#fff; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+    #progressContainer { width:100%; background:#ddd; border-radius:10px; overflow:hidden; margin-top:20px; }
+    #progressBar { height:30px; width:0%; background:#2ecc71; text-align:center; line-height:30px; color:white; font-weight:bold; }
+    button { padding:10px 20px; margin:5px; font-size:16px; cursor:pointer; border:none; border-radius:5px; font-weight:bold; }
+    #startBtn { background:#2e86de; color:white; }
+    #endBtn { background:#27ae60; color:white; }
+    #exportBtn { background:#8e44ad; color:white; }
+    #dashboardBtn { background:#e67e22; color:white; }
+    #addLogBtn { background:#16a085; color:white; }
+    #deleteAllBtn { background:#c0392b; color:white; }
+    #startBtn:hover { background:#1b4f72; }
+    #endBtn:hover { background:#1e8449; }
+    #exportBtn:hover { background:#5e3370; }
+    #dashboardBtn:hover { background:#b25400; }
+    #addLogBtn:hover { background:#117a60; }
+    #deleteAllBtn:hover { background:#922b21; }
+    input { padding:6px; margin:3px; border-radius:5px; border:1px solid #ccc; }
+  </style>
+
+  <!-- jsPDF libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+</head>
+<body>
+
+<h1>OJT Auto Logger</h1>
+
+<div id="clock"></div>
+<div id="status">Duty Not Started</div>
+
+<h2>Daily Shift Countdown</h2>
+<p id="countdown"></p>
+
+<h2>Auto Log Actions</h2>
+<div style="text-align:center;">
+  <button id="startBtn">Start Duty</button>
+  <button id="endBtn" disabled>End Duty</button>
+  <button id="exportBtn">Export Logs (PDF)</button>
+  <button id="dashboardBtn">Dashboard</button>
+</div>
+
+<h2>Manage Logs Manually</h2>
+<div style="text-align:center; margin-bottom: 20px;">
+  <input type="date" id="logDate" placeholder="Date">
+  <input type="time" id="logTimeIn" placeholder="Time In">
+  <input type="time" id="logTimeOut" placeholder="Time Out">
+  <button id="addLogBtn">Add Log</button>
+  <button id="deleteAllBtn">Delete All Logs</button>
+</div>
+
+<h2>OJT Logs</h2>
+<table id="logTable">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Time In</th>
+      <th>Time Out</th>
+      <th>Hours Completed</th>
+      <th>comments</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<h2>OJT Progress</h2>
+<div id="progressContainer">
+  <div id="progressBar">0%</div>
+</div>
+<p>Total Hours Completed: <span id="totalHours">0</span> / 240</p>
+<p>Remaining Hours: <span id="remainingHours">240</span></p>
+
+<script src="script.js"></script>
+</body>
+</html>
